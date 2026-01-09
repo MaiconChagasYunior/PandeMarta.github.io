@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pan De Marta</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- FUENTE -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<div id="modalBudin" class="modal">
+  <div class="modal-contenido">
+    <h3>Elegí el sabor del budín</h3>
+
+    <button onclick="elegirSabor('Chocolate')">🍫 Chocolate</button>
+    <button onclick="elegirSabor('Vainilla')">🍦 Vainilla</button>
+    <button onclick="elegirSabor('Limón')">🍋 Limón</button>
+    <button onclick="elegirSabor('Naranja')">🍊 Naranja</button>
+
+    <button class="cerrar" onclick="cerrarModal()">Cancelar</button>
+  </div>
+</div>
+<div id="modalPan" class="modal">
+  <div class="modal-contenido">
+    <h3>Elegí el tipo de pan</h3>
+
+    <button onclick="elegirTipoPan('Normal')">🥖 Pan normal</button>
+    <button onclick="elegirTipoPan('Integral')">🌾 Pan integral</button>
+    <button onclick="elegirTipoPan('Chicharrón')">🐖 Pan con chicharrón</button>
+
+    <button class="cerrar" onclick="cerrarModalPan()">Cancelar</button>
+  </div>
+</div>
+<div id="modalAlfajor" class="modal">
+  <div class="modal-contenido">
+    <h3>Elegí la cantidad</h3>
+
+    <button onclick="elegirAlfajor(1, 1000)">🍪 1 unidad</button>
+    <button onclick="elegirAlfajor(6, 6000)">🍪🍪🍪 Media docena</button>
+    <button onclick="elegirAlfajor(12, 12000)">🍪🍪🍪🍪🍪🍪 Docena</button>
+
+    <button class="cerrar" onclick="cerrarModalAlfajor()">Cancelar</button>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<div id="carritoFlotante" onclick="irAlCarrito()">
+  🛒
+  <span id="badgeCarrito">0</span>
+</div>
+<div id="modalResumen" class="modal">
+  <div class="modal-contenido">
+    <h2>🧾 Resumen de tu pedido</h2>
+
+    <ul id="resumenLista"></ul>
+
+    <p class="resumen-total">
+      Total: <span id="resumenTotal">$0</span>
+    </p>
+
+    <div class="acciones-resumen">
+      <button class="btn-cancelar" onclick="cerrarResumen()">Cancelar</button>
+      <button class="btn-confirmar" onclick="confirmarPedido()">Confirmar y enviar 📲</button>
+    </div>
+  </div>
+</div>
+
+<body>
+
+<header>
+  <h1>🥐 Pan De Marta</h1>
+  <p class="subtitulo">Hecho con amor</p>
+  <button id="modoOscuro">🌙 Modo oscuro</button>
+</header>
+
+<nav>
+  <a href="#productos">Productos</a>
+  <a href="#pedido">Pedido a domicilio</a>
+</nav>
+
+<section id="productos" class="container">
+  <h2>Nuestros productos</h2>
+
+  <div class="productos">
+
+    <div class="producto">
+      <img src="img/pan.jpg" alt="Pan Casero">
+      <h3>Pan Casero</h3>
+      <p class="precio">$4000</p>
+      <button onclick="abrirModalPan()">Agregar</button>
+
+    </div>
+
+    <div class="producto">
+      <img src="img/budin.webp" alt="Budín">
+      <h3>Budín</h3>
+      <p class="precio">$9000</p>
+      <button onclick="abrirModalBudin(this)">Agregar</button>
+
+    </div>
+
+    <div class="producto">
+      <img src="img/alfajores.webp" alt="Alfajor">
+      <h3>Alfajor de Maicena</h3>
+      <p class="precio">$1000</p>
+      <button onclick="abrirModalAlfajor()">Agregar</button>
+
+
+    </div>
+
+  </div>
+
+  <!-- CARRITO -->
+  <div class="carrito-box">
+    <h3>🛒 Carrito (<span id="contadorCarrito">0</span>)</h3>
+    <ul id="carrito"></ul>
+    <p class="total">Total: $<span id="total">0</span></p>
+    <button onclick="vaciarCarrito()">Vaciar carrito</button>
+  </div>
+</section>
+
+<section id="pedido" class="container">
+  <h2>Pedido a domicilio</h2>
+
+  <form id="pedidoForm">
+    <input type="text" placeholder="Nombre" required>
+    <input type="text" placeholder="Dirección" required>
+    <input type="tel" placeholder="Teléfono" required>
+    <input type="date" required>
+    <button type="submit">Enviar pedido por WhatsApp</button>
+  </form>
+</section>
+
+<footer>
+  © Pan De Marta — Panadería artesanal - Marta Grasiela Bercher
+</footer>
+
+<!-- 🔥 JAVASCRIPT ENLAZADO CORRECTAMENTE -->
+<script src="JavaScript.js"></script>
+
+</body>
+</html>
